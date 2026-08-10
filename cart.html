@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag - Myntra</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+  <style>
+    .cartContainer {
+      max-width: 1200px;
+      margin: 120px auto 50px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+    }
+    .cartItemsSection h2 {
+      font-size: 24px;
+      color: #282c3f;
+      margin-bottom: 20px;
+    }
+    .cartItem {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 20px;
+      padding: 20px;
+      background: white;
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .cartItem img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    .cartItemInfo h3 {
+      font-size: 16px;
+      color: #282c3f;
+      margin-bottom: 5px;
+    }
+    .cartItemInfo p {
+      font-size: 14px;
+      color: #535766;
+      margin-bottom: 5px;
+    }
+    .cartItemInfo .price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #282c3f;
+      margin-top: 10px;
+    }
+    .removeBtn {
+      padding: 8px 16px;
+      background: white;
+      border: 1px solid #ff3f6c;
+      color: #ff3f6c;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      height: fit-content;
+    }
+    .removeBtn:hover {
+      background: #fff0f4;
+    }
+    .cartSummary {
+      background: white;
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+      padding: 20px;
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+    .cartSummary h3 {
+      font-size: 18px;
+      color: #282c3f;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .summaryRow {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      color: #535766;
+    }
+    .summaryRow.total {
+      font-size: 18px;
+      font-weight: 700;
+      color: #282c3f;
+      padding-top: 15px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .checkoutBtn {
+      width: 100%;
+      padding: 16px;
+      background: #ff3f6c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .checkoutBtn:hover {
+      background: #e63456;
+    }
+    .emptyCart {
+      text-align: center;
+      padding: 50px;
+      color: #535766;
+      font-size: 18px;
+    }
+    @media screen and (max-width: 768px) {
+      .cartContainer {
+        grid-template-columns: 1fr;
+        margin-top: 100px;
+      }
+      .cartItem {
+        grid-template-columns: 80px 1fr;
+      }
+      .removeBtn {
+        grid-column: 2;
+        width: fit-content;
+        justify-self: end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menuLogoContainer">
+      <span class="material-symbols-outlined menuIcon">menu</span>
+      <div class="logoContainer">
+        <a href="index.html">
+          <img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/myntra_logo.webp?raw=true" alt="Myntra Logo" class="myntraLogo">
+        </a>
+      </div>
+    </div>
+
+    <nav class="navBar">
+      <a href="#" id="menNav">MEN</a>
+      <a href="#" id="womenNav">WOMEN</a>
+      <a href="#" id="kidsNav">KIDS</a>
+      <a href="#" id="homeNav">HOME</a>
+      <a href="#" id="beautyNav">BEAUTY</a>
+    </nav>
+
+    <div class="searchBar">
+      <div class="searchBox">
+        <span class="material-symbols-outlined searchIcon">search</span>
+        <input type="text" placeholder="Search for products" class="inputSearchBar">
+      </div>
+    </div>
+
+    <div class="actionBar">
+      <div class="actionContainer" id="profileAction">
+        <span class="material-symbols-outlined actionIcon">person</span>
+        <span class="actionName" id="profileName">Profile</span>
+      </div>
+      <a href="wishlist.html" class="actionContainer">
+        <span class="material-symbols-outlined actionIcon">favorite</span>
+        <span class="actionName">Wishlist</span>
+      </a>
+      <a href="cart.html" class="actionContainer">
+        <span class="material-symbols-outlined actionIcon">shopping_bag</span>
+        <span class="actionName">Bag</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="cartContainer">
+      <div class="cartItemsSection">
+        <h2>Shopping Bag</h2>
+        <div id="cartItems"></div>
+      </div>
+      
+      <div class="cartSummary">
+        <h3>Price Details</h3>
+        <div class="summaryRow">
+          <span>Total MRP</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <div class="summaryRow">
+          <span>Discount on MRP</span>
+          <span style="color: #03a685;">- ₹0</span>
+        </div>
+        <div class="summaryRow">
+          <span>Convenience Fee</span>
+          <span>₹99</span>
+        </div>
+        <div class="summaryRow total">
+          <span>Total Amount</span>
+          <span id="finalTotal">₹0</span>
+        </div>
+        <button class="checkoutBtn" onclick="checkout()">Place Order</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    function checkout() {
+      alert('Checkout functionality - Integrate with payment gateway');
+    }
+  </script>
+</body>
+</html>

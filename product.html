@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Myntra</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+  <style>
+    #productsContainer {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      margin-top: 100px;
+    }
+    .productCard {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #f0f0f0;
+    }
+    .productCard:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .productCard img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .productInfo {
+      padding: 15px;
+    }
+    .productInfo h3 {
+      font-size: 14px;
+      color: #282c3f;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .productName {
+      font-size: 14px;
+      color: #535766;
+      margin-bottom: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .priceSection {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+    .price {
+      font-size: 16px;
+      font-weight: 700;
+      color: #282c3f;
+    }
+    .originalPrice {
+      font-size: 14px;
+      color: #94969f;
+      text-decoration: line-through;
+    }
+    .discount {
+      font-size: 12px;
+      color: #ff905a;
+      font-weight: 600;
+    }
+    .rating {
+      font-size: 12px;
+      color: #535766;
+    }
+    .filterSection {
+      position: fixed;
+      left: 0;
+      top: 80px;
+      width: 250px;
+      height: calc(100vh - 80px);
+      background: white;
+      padding: 20px;
+      border-right: 1px solid #f0f0f0;
+      overflow-y: auto;
+    }
+    .filterSection h3 {
+      margin-bottom: 15px;
+      color: #282c3f;
+    }
+    .filterGroup {
+      margin-bottom: 25px;
+    }
+    .filterGroup label {
+      display: block;
+      margin-bottom: 8px;
+      color: #535766;
+      cursor: pointer;
+    }
+    .filterGroup input[type="checkbox"] {
+      margin-right: 10px;
+    }
+    #productsContainer {
+      margin-left: 270px;
+    }
+    @media screen and (max-width: 768px) {
+      .filterSection {
+        display: none;
+      }
+      #productsContainer {
+        margin-left: 0;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menuLogoContainer">
+      <span class="material-symbols-outlined menuIcon">menu</span>
+      <div class="logoContainer">
+        <a href="index.html">
+          <img src="https://tejas-khurd-dev.github.io/css-dev-portfolio/Images/myntra_logo.webp" alt="Myntra Logo" class="myntraLogo">
+        </a>
+      </div>
+    </div>
+
+    <nav class="navBar">
+      <a href="products.html?category=Men" id="menNav">MEN</a>
+      <a href="products.html?category=Women" id="womenNav">WOMEN</a>
+      <a href="products.html?category=Kids" id="kidsNav">KIDS</a>
+      <a href="products.html?category=Home" id="homeNav">HOME</a>
+      <a href="products.html?category=Beauty" id="beautyNav">BEAUTY</a>
+    </nav>
+
+    <div class="searchBar">
+      <div class="searchBox">
+        <span class="material-symbols-outlined searchIcon">search</span>
+        <input type="text" id="searchInput" placeholder="Search for products" class="inputSearchBar" onkeypress="handleSearchProducts(event)">
+      </div>
+    </div>
+
+    <div class="actionBar">
+      <div class="actionContainer" id="profileAction">
+        <span class="material-symbols-outlined actionIcon">person</span>
+        <span class="actionName" id="profileName">Profile</span>
+      </div>
+      <a href="wishlist.html" class="actionContainer">
+        <span class="material-symbols-outlined actionIcon">favorite</span>
+        <span class="actionName">Wishlist</span>
+      </a>
+      <a href="cart.html" class="actionContainer">
+        <span class="material-symbols-outlined actionIcon">shopping_bag</span>
+        <span class="actionName">Bag</span>
+      </a>
+    </div>
+  </header>
+
+  <aside class="filterSection">
+    <h3>Filters</h3>
+    <div class="filterGroup">
+      <h4>Category</h4>
+      <label><input type="checkbox" value="Men" class="categoryFilter"> Men</label>
+      <label><input type="checkbox" value="Women" class="categoryFilter"> Women</label>
+      <label><input type="checkbox" value="Kids" class="categoryFilter"> Kids</label>
+    </div>
+    <div class="filterGroup">
+      <h4>Price Range</h4>
+      <label><input type="checkbox" value="0-500" class="priceFilter"> Under ₹500</label>
+      <label><input type="checkbox" value="500-1000" class="priceFilter"> ₹500 - ₹1000</label>
+      <label><input type="checkbox" value="1000-2000" class="priceFilter"> ₹1000 - ₹2000</label>
+      <label><input type="checkbox" value="2000+" class="priceFilter"> ₹2000 & Above</label>
+    </div>
+  </aside>
+
+  <main>
+    <div style="margin-left: 270px; padding: 20px;">
+      <h2 id="categoryTitle" style="font-size: 24px; color: #282c3f; margin-bottom: 20px;">All Products</h2>
+      <div id="productsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    let allProducts = []; // Store all products for client-side filtering
+
+    // Search functionality
+    function handleSearchProducts(event) {
+      if (event.key === 'Enter') {
+        const searchTerm = document.getElementById('searchInput').value.trim();
+        if (searchTerm) {
+          window.location.href = `products.html?search=${encodeURIComponent(searchTerm)}`;
+        }
+      }
+    }
+
+    // Load products on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProductsPage();
+      
+      // Add click listener to search icon
+      const searchIcon = document.querySelector('.searchIcon');
+      if (searchIcon) {
+        searchIcon.style.cursor = 'pointer';
+        searchIcon.addEventListener('click', () => {
+          const searchTerm = document.getElementById('searchInput').value.trim();
+          if (searchTerm) {
+            window.location.href = `products.html?search=${encodeURIComponent(searchTerm)}`;
+          }
+        });
+      }
+
+      // Set up filter listeners
+      setupFilters();
+    });
+
+    async function loadProductsPage() {
+      try {
+        // Get category and search from URL if present
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category');
+        const search = urlParams.get('search');
+        
+        // Update page title based on category or search
+        const titleElement = document.getElementById('categoryTitle');
+        if (search) {
+          titleElement.textContent = `Search Results for "${search}"`;
+          document.getElementById('searchInput').value = search;
+        } else if (category) {
+          titleElement.textContent = `${category}'s Products`;
+          // Check the corresponding category checkbox
+          document.querySelectorAll('.categoryFilter').forEach(cb => {
+            cb.checked = cb.value === category;
+          });
+        } else {
+          titleElement.textContent = 'All Products';
+        }
+        
+        // Build API URL with filters
+        let apiUrl = 'http://localhost:1100/api/products';
+        const params = [];
+        if (category) params.push(`category=${category}`);
+        if (search) params.push(`search=${encodeURIComponent(search)}`);
+        if (params.length > 0) apiUrl += `?${params.join('&')}`;
+        
+        console.log('Fetching from:', apiUrl);
+        
+        const response = await fetch(apiUrl);
+        allProducts = await response.json();
+        
+        console.log('Products received:', allProducts);
+        
+        displayProductsGrid(allProducts);
+      } catch (error) {
+        console.error('Error loading products:', error);
+        document.getElementById('productsContainer').innerHTML = 
+          '<p style="text-align:center;padding:50px;color:#888;">Error loading products. Please try again.</p>';
+      }
+    }
+
+    function displayProductsGrid(products) {
+      const container = document.getElementById('productsContainer');
+      
+      if (!products || products.length === 0) {
+        container.innerHTML = '<p style="text-align:center;padding:50px;color:#888;grid-column: 1/-1;">No products found in this category.</p>';
+        return;
+      }
+      
+      console.log(`Displaying ${products.length} products`);
+      
+      container.innerHTML = products.map(product => {
+        console.log('Product:', product.name, 'Image:', product.image);
+        return `
+        <div class="productCard" onclick="window.location.href='product.html?id=${product._id}'">
+          <img src="${product.image || 'https://via.placeholder.com/300x400/cccccc/ffffff?text=No+Image'}" 
+               alt="${product.name}"
+               onerror="this.src='https://via.placeholder.com/300x400/cccccc/ffffff?text=Image+Not+Found'">
+          <div class="productInfo">
+            <h3>${product.brand || 'Brand'}</h3>
+            <p class="productName">${product.name}</p>
+            <div class="priceSection">
+              <span class="price">₹${product.price}</span>
+              ${product.originalPrice ? `
+                <span class="originalPrice">₹${product.originalPrice}</span>
+                <span class="discount">(${product.discount}% OFF)</span>
+              ` : ''}
+            </div>
+            ${product.rating ? `<div class="rating">★ ${product.rating} | ${product.reviews} reviews</div>` : ''}
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    // Setup filter listeners
+    function setupFilters() {
+      // Category filter handling
+      document.querySelectorAll('.categoryFilter').forEach(checkbox => {
+        checkbox.addEventListener('change', (e) => {
+          // Uncheck other category checkboxes (single selection)
+          if (e.target.checked) {
+            document.querySelectorAll('.categoryFilter').forEach(cb => {
+              if (cb !== e.target) cb.checked = false;
+            });
+            window.location.href = `products.html?category=${e.target.value}`;
+          } else {
+            // If unchecked, show all products
+            window.location.href = 'products.html';
+          }
+        });
+      });
+
+      // Price filter handling (client-side filtering)
+      document.querySelectorAll('.priceFilter').forEach(checkbox => {
+        checkbox.addEventListener('change', () => {
+          applyPriceFilter();
+        });
+      });
+    }
+
+    // Apply price filter client-side
+    function applyPriceFilter() {
+      const selectedPriceRanges = Array.from(document.querySelectorAll('.priceFilter:checked'))
+        .map(cb => cb.value);
+      
+      if (selectedPriceRanges.length === 0) {
+        // No filter selected, show all products
+        displayProductsGrid(allProducts);
+        return;
+      }
+
+      // Filter products based on selected price ranges
+      const filteredProducts = allProducts.filter(product => {
+        const price = product.price;
+        return selectedPriceRanges.some(range => {
+          if (range === '0-500') return price < 500;
+          if (range === '500-1000') return price >= 500 && price < 1000;
+          if (range === '1000-2000') return price >= 1000 && price < 2000;
+          if (range === '2000+') return price >= 2000;
+          return false;
+        });
+      });
+
+      displayProductsGrid(filteredProducts);
+    }
+  </script>
+</body>
+</html> 

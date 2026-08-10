@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Myntra Clone</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+    <style>
+      .productCard {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        border: 1px solid #f0f0f0;
+      }
+      
+      .productCard:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      }
+      
+      .productCard img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+      }
+      
+      .productInfo {
+        padding: 15px;
+      }
+      
+      .productInfo h3 {
+        font-size: 14px;
+        color: #282c3f;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+      
+      .productName {
+        font-size: 14px;
+        color: #535766;
+        margin-bottom: 10px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      
+      .priceSection {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 5px;
+      }
+      
+      .price {
+        font-size: 16px;
+        font-weight: 700;
+        color: #282c3f;
+      }
+      
+      .originalPrice {
+        font-size: 14px;
+        color: #94969f;
+        text-decoration: line-through;
+      }
+      
+      .discount {
+        font-size: 12px;
+        color: #ff905a;
+        font-weight: 600;
+      }
+      
+      .rating {
+        font-size: 12px;
+        color: #535766;
+      }
+
+      .featuredProducts {
+        padding: 50px 20px;
+        background: #f8f8f8;
+      }
+
+      .featuredHeading {
+        text-align: center;
+        font-size: 32px;
+        margin-bottom: 30px;
+        color: #282c3f;
+        font-weight: 700;
+      }
+
+      .productGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="menuLogoContainer">
+        <span class="material-symbols-outlined menuIcon">menu</span>
+        <div class="logoContainer">
+          <a href="index.html">
+            <img
+              src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/myntra_logo.webp?raw=true"
+            alt="Myntra Logo"
+            class="myntraLogo"
+            />
+          </a>
+        </div>
+      </div>
+
+      <nav class="navBar">
+        <a href="products.html?category=Men" id="menNav">MEN</a>
+        <a href="products.html?category=Women" id="womenNav">WOMEN</a>
+        <a href="products.html?category=Kids" id="kidsNav">KIDS</a>
+        <a href="index.html" id="homeNav">HOME</a>
+        <a href="#" id="beautyNav">BEAUTY</a>
+        <a href="#" id="genzNav">GENZ</a>
+        <a href="#" id="studioNav">STUDIO<sup> New</sup></a>
+      </nav>
+
+      <div class="searchBar">
+        <div class="searchBox">
+          <span class="material-symbols-outlined searchIcon">search</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for products, brands and more"
+            class="inputSearchBar"
+            onkeypress="handleSearch(event)"
+          />
+        </div>
+      </div>
+
+      <div class="actionBar">
+        <a href="login.html" class="actionContainer" id="profileAction">
+          <span class="material-symbols-outlined actionIcon">person</span>
+          <span class="actionName" id="profileName">Profile</span>
+        </a>
+
+        <a href="wishlist.html" class="actionContainer">
+          <span class="material-symbols-outlined actionIcon">favorite</span>
+          <span class="actionName">Wishlist</span>
+        </a>
+
+        <a href="cart.html" class="actionContainer">
+          <span class="material-symbols-outlined actionIcon">shopping_bag</span>
+          <span class="actionName">Bag</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- BANNER SECTION -->
+      <section>
+        <div class="bannerContainer">
+          <img class="bannerImage" src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/banner.jpg?raw=true" alt="Banner" />
+        </div>
+      </section>
+
+      <!-- FEATURED PRODUCTS SECTION - Now directly after banner -->
+      <section class="featuredProducts">
+        <h2 class="featuredHeading">FEATURED PRODUCTS</h2>
+        <div id="featuredProductsContainer" class="productGrid">
+          <!-- Products will load here -->
+        </div>
+      </section>
+
+      <!-- CATEGORY SECTION -->
+      <section class="categorySection">
+        <h4 class="categoryHeading">Biggest Deals On Top Drips</h4>
+        <div class="categoryItems">
+          <a class="saleItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Categories/9.jpg?raw=true" alt="Image Not Found"
+          /></a>
+          <a class="saleItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Categories/3.jpg?raw=true" alt="Image Not Found"
+          /></a>
+          <a class="saleItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Categories/4.jpg?raw=true" alt="Image Not Found"
+          /></a>
+          <a class="saleItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Categories/5.jpg?raw=true" alt="Image Not Found"
+          /></a>
+          <a class="saleItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Categories/6.jpg?raw=true" alt="Image Not Found"
+          /></a>
+          <a class="saleItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Categories/7.jpg?raw=true" alt="Image Not Found"
+          /></a>
+          <a class="saleItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Categories/7.jpg?raw=true" alt="Image Not Found"
+          /></a>
+          <a class="saleItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Categories/8.jpg?raw=true" alt="Image Not Found"
+          /></a>
+          <a class="saleItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Categories/1.jpg?raw=true" alt="Image Not Found"
+          /></a>
+        </div>
+      </section>
+
+      <!-- MORE BRANDS SECTION -->
+      <section class="moreBrands">
+        <h4 class="moreBrandsHeading">Hot Brands at lowest Price</h4>
+        <div class="brandImages">
+          <a class="brandItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Offers/1.png?raw=true" alt="Image NOt Found"
+          /></a>
+          <a class="brandItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Offers/10.png?raw=true" alt="Image NOt Found"
+          /></a>
+          <a class="brandItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Offers/2.png?raw=true" alt="Image NOt Found"
+          /></a>
+          <a class="brandItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Offers/3.png?raw=true" alt="Image NOt Found"
+          /></a>
+          <a class="brandItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Offers/6.png?raw=true" alt="Image NOt Found"
+          /></a>
+          <a class="brandItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Offers/8.png?raw=true" alt="Image NOt Found"
+          /></a>
+          <a class="brandItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Offers/7.png?raw=true" alt="Image NOt Found"
+          /></a>
+          <a class="brandItem" href="#"
+            ><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/Offers/5.png?raw=true" alt="Image NOt Found"
+          /></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <section>
+        <div class="footerContainer">
+          <div class="footerColumn">
+            <h3 class="footerHeader">Online shopping</h3>
+            <br />
+            <a href="products.html?category=Men">MEN</a>
+            <a href="products.html?category=Women">WOMEN</a>
+            <a href="products.html?category=Kids">KIDS</a>
+            <a href="#">HOME</a>
+            <a href="#">BEAUTY</a>
+            <a href="#">GENZ</a>
+            <a href="#">GIFT CARD</a>
+            <a href="#">MYNTRA INSIDER</a>
+          </div>
+
+          <div class="footerColumn">
+            <h3 class="footerHeader">Customer Policies</h3>
+            <br />
+            <a href="contact.html">Contact Us</a>
+            <a href="#">FAQ</a>
+            <a href="#">T&C</a>
+            <a href="#">Track Order</a>
+            <a href="#">Shipping</a>
+            <a href="#">Returns</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+
+          <div class="footerColumn">
+            <h3 class="footerHeader">Useful Links</h3>
+            <br />
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Site Map</a>
+            <a href="#">Corporate Information</a>
+            <a href="#">Whitehat</a>
+            <a href="#">Cleartrap</a>
+          </div>
+
+          <div class="footerColumn">
+            <h3 class="footerHeader">EXPERIENCE MYNTRA APP ON MOBILE</h3>
+            <div class="divRow">
+              <a href="#">
+                <img
+                  id="playstoreImg"
+                  src="https://constant.myntassets.com/web/assets/img/80cc455a-92d2-4b5c-a038-7da0d92af33f1539674178924-google_play.png"
+                  alt="Playstore Image"
+                  width="140"
+                />
+              </a>
+              <a href="#">
+                <img
+                  id="appstoreImg"
+                  src="https://constant.myntassets.com/web/assets/img/bc5e11ad-0250-420a-ac71-115a57ca35d51539674178941-apple_store.png"
+                  alt="Appstore Image"
+                  width="140"
+                />
+              </a>
+            </div>
+          </div>
+
+          <div class="footerColumn">
+            <div class="divRow">
+              <img
+                class="originalMargin"
+                src="https://constant.myntassets.com/web/assets/img/6c3306ca-1efa-4a27-8769-3b69d16948741574602902452-original.png"
+                alt="Original Tag"
+                width="48"
+              />
+              <p class="originalMargin">
+                <b>100% ORIGINAL guarantee</b> for <br />
+                all products at myntra.com
+              </p>
+            </div>
+            <br />
+            <div class="divRow">
+              <img
+                class="returnTag"
+                src="https://assets.myntassets.com/assets/images/retaillabs/2023/5/22/becb1b16-86cc-4e78-bdc7-7801c17947831684737106127-Return-Window-image.png"
+                alt="14 days return policy Image"
+                width="48"
+              />
+              <p class="returnTag">
+                <b>Return within 14days</b> of <br />
+                receiving your order
+              </p>
+            </div>
+          </div>
+        </div>
+        <br />
+      </section>
+
+      <section>
+        <div class="copyright">
+          <p>© 2025 www.myntra.com. All rights reserved.</p>
+        </div>
+      </section>
+    </footer>
+
+    <script src="app.js"></script>
+
+    <script>
+      // Search functionality
+      function handleSearch(event) {
+        if (event.key === 'Enter') {
+          const searchTerm = document.getElementById('searchInput').value.trim();
+          if (searchTerm) {
+            window.location.href = `products.html?search=${encodeURIComponent(searchTerm)}`;
+          }
+        }
+      }
+
+      // Add click listener to search icon
+      document.addEventListener('DOMContentLoaded', () => {
+        const searchIcon = document.querySelector('.searchIcon');
+        if (searchIcon) {
+          searchIcon.style.cursor = 'pointer';
+          searchIcon.addEventListener('click', () => {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            if (searchTerm) {
+              window.location.href = `products.html?search=${encodeURIComponent(searchTerm)}`;
+            }
+          });
+        }
+
+        loadFeaturedProducts();
+      });
+
+      // Load featured products from API or localStorage
+      async function loadFeaturedProducts() {
+        const container = document.getElementById('featuredProductsContainer');
+        
+        if (!container) return;
+
+        try {
+          // Try to load from API first
+          const response = await fetch('http://localhost:100/api/products?limit=8');
+          const products = await response.json();
+          
+          if (products && products.length > 0) {
+            displayFeaturedProducts(products, true);
+            return;
+          }
+        } catch (error) {
+          console.log('API not available, trying localStorage');
+        }
+
+        // Fallback to localStorage
+        const products = JSON.parse(localStorage.getItem('myntraProducts')) || [];
+        const featuredProducts = products.slice(0, 8);
+        
+        if (featuredProducts.length === 0) {
+          container.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:50px;color:#888;">No products available yet. <a href="admin.html" style="color:#ff3f6c;font-weight:600;text-decoration:none;">Add products from Admin Panel</a></p>';
+          return;
+        }
+        
+        displayFeaturedProducts(featuredProducts, false);
+      }
+
+      function displayFeaturedProducts(products, isFromAPI) {
+        const container = document.getElementById('featuredProductsContainer');
+        
+        container.innerHTML = products.map(product => {
+          const productId = isFromAPI ? product._id : product.id;
+          return `
+            <div class="productCard" onclick="window.location.href='product.html?id=${productId}'" style="cursor:pointer;">
+              <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x400/f0f0f0/666666?text=No+Image'">
+              <div class="productInfo">
+                <h3>${product.brand || 'Brand'}</h3>
+                <div class="productName">${product.name}</div>
+                <div class="priceSection">
+                  <span class="price">₹${product.price}</span>
+                  ${product.originalPrice ? `
+                    <span class="originalPrice">₹${product.originalPrice}</span>
+                    <span class="discount">(${product.discount}% OFF)</span>
+                  ` : ''}
+                </div>
+                ${product.rating ? `<div class="rating">★ ${product.rating} | ${product.reviews || 0} reviews</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    </script>
+  </body>
+</html>

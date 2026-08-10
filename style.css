@@ -1,0 +1,530 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: Assistant, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto,
+    Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  overflow-x: hidden;
+}
+header {
+  display: flex;
+  height: 80px;
+  background-color: #ffffff;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #efe8e8;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+}
+.menuLogoContainer .menuIcon {
+  display: none;
+}
+.logoContainer {
+  margin-left: 4%;
+}
+.myntraLogo {
+  width: 53px;
+}
+.actionBar {
+  margin-right: 4%;
+}
+
+.navBar {
+  display: flex;
+  justify-content: space-between;
+  min-width: 525px;
+  padding: 10px 0;
+}
+.navBar a {
+  padding: 35px 0px 30px 0px;
+  margin: 2px;
+  width: 80px;
+  text-decoration: none;
+  text-align: center;
+  font-size: 12px;
+  color: #282c3f;
+  font-weight: 700;
+  border-bottom: 3px solid transparent;
+}
+.navBar #menNav:hover {
+  border-bottom: 3px solid #ee5f73;
+}
+.navBar #womenNav:hover {
+  border-bottom: 3px solid #fb56c1;
+}
+.navBar #kidsNav:hover {
+  border-bottom: 3px solid #f26a10;
+}
+.navBar #homeNav:hover {
+  border-bottom: 3px solid #f2c210;
+}
+.navBar #beautyNav:hover {
+  border-bottom: 3px solid #0db7af;
+}
+.navBar #genzNav:hover {
+  border-bottom: 3px solid #0db7af;
+}
+#studioNav {
+  position: relative;
+  bottom: 2.5px;
+}
+.navBar #studioNav:hover {
+  border-bottom-color: #ff3f6c;
+}
+
+.navBar a sup {
+  font-weight: 600;
+  color: #ff3f6c;
+  font-size: 10px;
+  position: relative;
+  top: -3px; /* manually adjust */
+  margin-left: 2px;
+}
+
+.searchBar {
+  display: flex;
+  min-width: 400px;
+  height: 40px;
+  align-items: center;
+}
+.searchBox {
+  display: flex; /* keep icon and input in a row */
+  width: 100%; /* take full space of searchBar */
+  border-radius: 5px;
+  overflow: hidden;
+}
+.searchIcon {
+  box-sizing: content-box;
+  height: 25px;
+  padding: 7px;
+  background-color: #f5f5f6;
+  color: #ffffff00;
+  font-weight: 300;
+  border-radius: 4px 0 0 4px;
+  border: 0px;
+}
+.inputSearchBar {
+  color: #696e7a;
+  background-color: #f5f5f6;
+  border: 1px solid #f5f5f6;
+  flex-grow: 1;
+  height: 40px;
+  border-radius: 0 4px 4px 0;
+  border: 0px;
+}
+@media screen and (max-width: 1275px) {
+  .navBar {
+    display: none;
+  }
+  .menuLogoContainer {
+    display: flex;
+    align-items: center;
+    margin-left: 2%;
+  }
+
+  .menuLogoContainer .menuIcon {
+    font-size: 32px;
+    margin-right: 15px;
+    cursor: pointer;
+    display: block;
+  }
+
+  .logoContainer {
+    margin-left: 0;
+  }
+
+  .searchBar {
+    display: flex;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    z-index: 998;
+    padding: 5px 10px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .searchBox {
+    display: flex;
+    flex: 1; /* fill available width */
+    max-width: 600px;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .searchIcon {
+    background-color: #f5f5f6;
+    padding: 0 10px; /* horizontal padding */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    height: 30px;
+    border-radius: 20px 0 0 20px;
+  }
+
+  .inputSearchBar {
+    flex: 1; /* fills remaining space */
+    border: none;
+    height: 30px;
+    padding: 0 10px;
+    outline: none;
+    background-color: #f5f5f6;
+    color: #696e7a;
+    border-radius: 0 20px 20px 0;
+  }
+}
+
+.actionBar {
+  width: 170px;
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0px 0px 30px 0px;
+}
+.actionContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.actionIcon {
+  font-weight: 100;
+  color: #696e7a;
+}
+.actionName {
+  font-size: 12px;
+  color: #696e7a;
+}
+.actionContainer:hover #profileName {
+  border-bottom: 2px solid #ff3f6c;
+}
+#profileName {
+  border-bottom: 2px solid transparent;
+}
+
+/* Main Section */
+
+main {
+  padding-top: 80px; /* just header height */
+  position: static;
+}
+.bannerContainer {
+  margin-top: 0px;
+}
+.bannerImage {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.categorySection {
+  margin: 2px;
+}
+.categoryHeading {
+  text-transform: uppercase;
+  color: #3e4152;
+  letter-spacing: 0.15em;
+  font-size: 1.8em;
+  margin: 50px 0 10px 30px;
+  font-weight: 700;
+}
+.categoryItems {
+  margin-left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  /* In CSS, gap is the space between items in a flexbox or grid container — kind of like the “social distancing” rule for HTML elements. */
+  justify-content: space-evenly;
+}
+
+.moreBrandsHeading {
+  text-transform: uppercase;
+  color: #3e4152;
+  letter-spacing: 0.15em;
+  font-size: 1.8em;
+  margin: 50px 0 10px 30px;
+  font-weight: 700;
+}
+.brandImages {
+  margin-left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-evenly;
+}
+@media screen and (max-width: 1275px) {
+  main {
+    padding-top: 130px; /* just header height */
+  }
+  .bannerContainer {
+    margin-top: 0px;
+  }
+
+  .categoryItems div,
+  .brandImages div {
+    flex: 1 1 45%;
+    max-width: 200px;
+    margin-bottom: 10px;
+  }
+}
+
+/* Footer */
+
+footer {
+  background-color: #e2e7f0;
+}
+.footerContainer {
+  background-color: #e2e7f0;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+}
+.footerHeader {
+  margin-top: 5px;
+  margin-left: 5px;
+  margin-right: 10px;
+  font-size: 15px;
+}
+.footerColumn a {
+  margin-left: 10px;
+  margin-right: 10px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  font-size: 12px;
+  padding-bottom: 5px;
+  color: #3e4152;
+  font-weight: bold;
+}
+.divRow {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: row;
+}
+.originalMargin {
+  margin-top: 5px;
+}
+.returnTag {
+  position: relative;
+  left: 5px;
+}
+#playstoreImg {
+  margin-top: 5px;
+}
+
+.copyright {
+  background-color: #e2e7f0;
+  margin-bottom: 5px;
+  width: 100%;
+  margin-left: 25px;
+  margin-right: 10px;
+  font-size: 12px;
+  color: #3e4152;
+  font-weight: bold;
+  position: relative;
+  bottom: 5px;
+  left: 10px;
+}
+.featuredProducts {
+  padding: 40px 20px;
+  background: #f5f5f6;
+}
+
+.featuredHeading {
+  text-align: center;
+  font-size: 32px;
+  color: #282c3f;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: 0.1em;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.productCard {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.productCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.productCard img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.productInfo {
+  padding: 15px;
+}
+
+.productBrand {
+  font-size: 16px;
+  font-weight: 700;
+  color: #282c3f;
+  margin-bottom: 5px;
+}
+
+.productName {
+  font-size: 14px;
+  color: #535766;
+  margin-bottom: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priceSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #282c3f;
+}
+
+.originalPrice {
+  font-size: 14px;
+  color: #94969f;
+  text-decoration: line-through;
+}
+
+.discount {
+  font-size: 12px;
+  color: #ff905a;
+  font-weight: 600;
+}
+
+.rating {
+  font-size: 13px;
+  color: #535766;
+}
+
+.rating::before {
+  content: '★ ';
+  color: #ffa500;
+}
+
+.featuredProducts {
+  padding: 40px 20px;
+  background: #f5f5f6;
+}
+
+.featuredHeading {
+  text-align: center;
+  font-size: 32px;
+  color: #282c3f;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: 0.1em;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.productCard {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.productCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.productCard img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.productInfo {
+  padding: 15px;
+}
+
+.productBrand {
+  font-size: 16px;
+  font-weight: 700;
+  color: #282c3f;
+  margin-bottom: 5px;
+}
+
+.productName {
+  font-size: 14px;
+  color: #535766;
+  margin-bottom: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priceSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #282c3f;
+}
+
+.originalPrice {
+  font-size: 14px;
+  color: #94969f;
+  text-decoration: line-through;
+}
+
+.discount {
+  font-size: 12px;
+  color: #ff905a;
+  font-weight: 600;
+}
+
+.rating {
+  font-size: 13px;
+  color: #535766;
+}
+
+.rating::before {
+  content: '★ ';
+  color: #ffa500;
+}

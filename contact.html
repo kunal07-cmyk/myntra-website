@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Myntra</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+  <style>
+    .contactContainer {
+      max-width: 800px;
+      margin: 120px auto 50px;
+      padding: 40px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    }
+    .contactContainer h2 {
+      text-align: center;
+      color: #282c3f;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .contactContainer p {
+      text-align: center;
+      color: #535766;
+      margin-bottom: 30px;
+    }
+    .contactInfo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+      padding: 20px;
+      background: #f8f8f8;
+      border-radius: 8px;
+    }
+    .contactInfoItem {
+      text-align: center;
+    }
+    .contactInfoItem .material-symbols-outlined {
+      font-size: 40px;
+      color: #ff3f6c;
+      margin-bottom: 10px;
+    }
+    .contactInfoItem h3 {
+      font-size: 16px;
+      color: #282c3f;
+      margin-bottom: 5px;
+    }
+    .contactInfoItem p {
+      font-size: 14px;
+      color: #535766;
+    }
+    .formGroup {
+      margin-bottom: 20px;
+    }
+    .formGroup label {
+      display: block;
+      margin-bottom: 8px;
+      color: #282c3f;
+      font-weight: 600;
+    }
+    .formGroup input,
+    .formGroup textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d4d5d9;
+      border-radius: 5px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .formGroup textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .formGroup input:focus,
+    .formGroup textarea:focus {
+      outline: none;
+      border-color: #ff3f6c;
+    }
+    .submitBtn {
+      width: 100%;
+      padding: 16px;
+      background: #ff3f6c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .submitBtn:hover {
+      background: #e63456;
+    }
+    #responseMsg {
+      text-align: center;
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 5px;
+      display: none;
+    }
+    #responseMsg.success {
+      display: block;
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    #responseMsg.error {
+      display: block;
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    @media screen and (max-width: 768px) {
+      .contactContainer {
+        margin-top: 100px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menuLogoContainer">
+      <span class="material-symbols-outlined menuIcon">menu</span>
+      <div class="logoContainer">
+        <a href="index.html">
+          <img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/myntra_logo.webp?raw=true" alt="Myntra Logo" class="myntraLogo">
+        </a>
+      </div>
+    </div>
+
+    <nav class="navBar">
+      <a href="#" id="menNav">MEN</a>
+      <a href="#" id="womenNav">WOMEN</a>
+      <a href="#" id="kidsNav">KIDS</a>
+      <a href="#" id="homeNav">HOME</a>
+      <a href="#" id="beautyNav">BEAUTY</a>
+    </nav>
+
+    <div class="searchBar">
+      <div class="searchBox">
+        <span class="material-symbols-outlined searchIcon">search</span>
+        <input type="text" placeholder="Search for products" class="inputSearchBar">
+      </div>
+    </div>
+
+    <div class="actionBar">
+      <div class="actionContainer" id="profileAction">
+        <span class="material-symbols-outlined actionIcon">person</span>
+        <span class="actionName" id="profileName">Profile</span>
+      </div>
+      <a href="wishlist.html" class="actionContainer">
+        <span class="material-symbols-outlined actionIcon">favorite</span>
+        <span class="actionName">Wishlist</span>
+      </a>
+      <a href="cart.html" class="actionContainer">
+        <span class="material-symbols-outlined actionIcon">shopping_bag</span>
+        <span class="actionName">Bag</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="contactContainer">
+      <h2>Get In Touch</h2>
+      <p>Have questions? We'd love to hear from you. Send us a message!</p>
+
+      <div class="contactInfo">
+        <div class="contactInfoItem">
+          <span class="material-symbols-outlined">call</span>
+          <h3>Phone</h3>
+          <p>1800-123-4567</p>
+        </div>
+        <div class="contactInfoItem">
+          <span class="material-symbols-outlined">mail</span>
+          <h3>Email</h3>
+          <p>support@myntra.com</p>
+        </div>
+        <div class="contactInfoItem">
+          <span class="material-symbols-outlined">schedule</span>
+          <h3>Working Hours</h3>
+          <p>Mon-Sat: 9AM-9PM</p>
+        </div>
+      </div>
+
+      <form id="contactForm" onsubmit="handleContact(event)">
+        <div class="formGroup">
+          <label for="contactName">Your Name *</label>
+          <input type="text" id="contactName" required>
+        </div>
+        <div class="formGroup">
+          <label for="contactEmail">Your Email *</label>
+          <input type="email" id="contactEmail" required>
+        </div>
+        <div class="formGroup">
+          <label for="contactMessage">Your Message *</label>
+          <textarea id="contactMessage" required></textarea>
+        </div>
+        <button type="submit" class="submitBtn">Send Message</button>
+      </form>
+
+      <p id="responseMsg"></p>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

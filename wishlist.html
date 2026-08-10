@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist - Myntra</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+  <style>
+    .wishlistContainer {
+      max-width: 1200px;
+      margin: 120px auto 50px;
+      padding: 20px;
+    }
+    .wishlistContainer h2 {
+      font-size: 24px;
+      color: #282c3f;
+      margin-bottom: 30px;
+    }
+    #wishlistItems {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .wishlistItem {
+      background: white;
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wishlistItem:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .wishlistItem img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+    .wishlistItemInfo {
+      padding: 15px;
+    }
+    .wishlistItemInfo h3 {
+      font-size: 16px;
+      color: #282c3f;
+      margin-bottom: 10px;
+    }
+    .wishlistItemInfo .price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #282c3f;
+      margin-bottom: 15px;
+      display: block;
+    }
+    .wishlistItemInfo button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .wishlistItemInfo button:first-of-type {
+      background: #ff3f6c;
+      color: white;
+    }
+    .wishlistItemInfo button:first-of-type:hover {
+      background: #e63456;
+    }
+    .wishlistItemInfo button:last-of-type {
+      background: white;
+      color: #282c3f;
+      border: 1px solid #d4d5d9;
+    }
+    .wishlistItemInfo button:last-of-type:hover {
+      border-color: #ff3f6c;
+      color: #ff3f6c;
+    }
+    .emptyWishlist {
+      text-align: center;
+      padding: 100px 20px;
+      color: #535766;
+      font-size: 18px;
+    }
+    @media screen and (max-width: 768px) {
+      .wishlistContainer {
+        margin-top: 100px;
+      }
+      #wishlistItems {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+      }
+      .wishlistItem img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menuLogoContainer">
+      <span class="material-symbols-outlined menuIcon">menu</span>
+      <div class="logoContainer">
+        <a href="index.html">
+          <img src="https://tejas-khurd-dev.github.io/css-dev-portfolio/Images/myntra_logo.webp" alt="Myntra Logo" class="myntraLogo">
+        </a>
+      </div>
+    </div>
+
+    <nav class="navBar">
+      <a href="#" id="menNav">MEN</a>
+      <a href="#" id="womenNav">WOMEN</a>
+      <a href="#" id="kidsNav">KIDS</a>
+      <a href="#" id="homeNav">HOME</a>
+      <a href="#" id="beautyNav">BEAUTY</a>
+    </nav>
+
+    <div class="searchBar">
+      <div class="searchBox">
+        <span class="material-symbols-outlined searchIcon">search</span>
+        <input type="text" placeholder="Search for products" class="inputSearchBar">
+      </div>
+    </div>
+
+    <div class="actionBar">
+      <div class="actionContainer" id="profileAction">
+        <span class="material-symbols-outlined actionIcon">person</span>
+        <span class="actionName" id="profileName">Profile</span>
+      </div>
+      <a href="wishlist.html" class="actionContainer">
+        <span class="material-symbols-outlined actionIcon">favorite</span>
+        <span class="actionName">Wishlist</span>
+      </a>
+      <a href="cart.html" class="actionContainer">
+        <span class="material-symbols-outlined actionIcon">shopping_bag</span>
+        <span class="actionName">Bag</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wishlistContainer">
+      <h2>My Wishlist</h2>
+      <div id="wishlistItems"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
