@@ -225,7 +225,7 @@ app.get('/api/products', async (req, res) => {
     let filter = {};
     
     if (category) filter.category = category;
-    if (search) filter.name = { $regex: String(search).replace(/[.*+?^${}()|[\\]\\]/g, '\\if (search) filter.name = { $regex: search, $options: 'i' };'), $options: 'i' };
+    if (search) filter.name = { $regex: String(search).slice(0, 80), $options: 'i' };
     if (minPrice || maxPrice) {
       filter.price = {};
       if (minPrice) filter.price.$gte = Number(minPrice);
