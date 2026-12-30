@@ -225,7 +225,7 @@ app.get('/api/products', async (req, res) => {
     let filter = {};
     
     if (category) filter.category = category;
-    if (search) filter.name = { $regex: search, $options: 'i' };
+    if (search) filter.name = { $regex: String(search).replace(/[.*+?^${}()|[\\]\\]/g, '\\if (search) filter.name = { $regex: search, $options: 'i' };'), $options: 'i' };
     if (minPrice || maxPrice) {
       filter.price = {};
       if (minPrice) filter.price.$gte = Number(minPrice);
@@ -292,6 +292,13 @@ app.get('/api/cart', authenticateToken, async (req, res) => {
 app.post('/api/cart', authenticateToken, async (req, res) => {
   try {
     const { productId, quantity, size, color } = req.body;
+    const amount = Number(quantity);
+    if (!mongoose.isValidObjectId(productId) || !Number.isInteger(amount) || amount < 1 || amount > 20) {
+      return res.status(400).json({ message: 'A valid product and quantity between 1 and 20 are required.' });
+    }
+    if (!await Product.exists({ _id: productId, inStock: true })) {
+      return res.status(404).json({ message: 'Product is unavailable.' });
+    }
     let cart = await Cart.findOne({ userId: req.user.id });
     
     if (!cart) {
@@ -303,9 +310,9 @@ app.post('/api/cart', authenticateToken, async (req, res) => {
     );
 
     if (existingItem) {
-      existingItem.quantity += quantity;
+      existingItem.quantity = Math.min(20, existingItem.quantity + amount);
     } else {
-      cart.items.push({ productId, quantity, size, color });
+      cart.items.push({ productId, quantity: amount, size: String(size || ''), color: String(color || '') });
     }
 
     await cart.save();
@@ -369,7 +376,10 @@ app.post('/api/wishlist', authenticateToken, async (req, res) => {
       wishlist = new Wishlist({ userId: req.user.id, products: [] });
     }
 
-    if (!wishlist.products.includes(productId)) {
+    if (!mongoose.isValidObjectId(productId) || !await Product.exists({ _id: productId })) {
+      return res.status(404).json({ message: 'Product not found.' });
+    }
+    if (!wishlist.products.some(id => id.toString() === String(productId))) {
       wishlist.products.push(productId);
       await wishlist.save();
     }
