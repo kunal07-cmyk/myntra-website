@@ -1,8 +1,9 @@
 // ============================================
 // CONFIGURATION
 // ============================================
-const USE_API = false; // Set to true if backend API is running
-const API_URL = 'http://localhost:1110/api';
+const API_URL = '/api';
+const AUTH_TOKEN_KEY = 'myntraAccessToken';
+const CURRENT_USER_KEY = 'myntraCurrentUser';
 
 // ============================================
 // SAMPLE PRODUCTS DATABASE
@@ -35,94 +36,105 @@ function saveWishlistToStorage() {
 }
 
 // ============================================
-// AUTHENTICATION - LOCAL STORAGE BASED
-// ============================================
+// API-based authentication
+function getAccessToken() {
+  return sessionStorage.getItem(AUTH_TOKEN_KEY);
+}
 
-function handleLogin(event) {
+async function authRequest(endpoint, payload) {
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.message || 'Authentication request failed.');
+  return data;
+}
+
+function saveAuthenticatedSession(data) {
+  sessionStorage.setItem(AUTH_TOKEN_KEY, data.token);
+  sessionStorage.setItem(CURRENT_USER_KEY, JSON.stringify(data.user));
+}
+
+async function handleLogin(event) {
   event.preventDefault();
-  
-  const email = document.getElementById('loginEmail').value;
+  const email = document.getElementById('loginEmail').value.trim();
   const password = document.getElementById('loginPassword').value;
-  
-  // Get registered users from storage
-  const users = JSON.parse(localStorage.getItem('myntraUsers')) || [];
-  
-  // Find user with matching credentials
-  const user = users.find(u => u.email === email && u.password === password);
-  
-  if (user) {
-    // Store logged-in user info
-    localStorage.setItem('myntraCurrentUser', JSON.stringify({
-      email: user.email,
-      name: user.name
-    }));
-    
-    alert('Login successful! Welcome back, ' + user.name);
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  if (button) button.disabled = true;
+  try {
+    const data = await authRequest('/auth/login', { email, password });
+    saveAuthenticatedSession(data);
+    alert(`Welcome back, ${data.user.name}!`);
     window.location.href = 'index.html';
-  } else {
-    alert('Invalid email or password. Please try again or register a new account.');
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    if (button) button.disabled = false;
   }
 }
 
-function handleRegister(event) {
+async function handleRegister(event) {
   event.preventDefault();
-  
-  const name = document.getElementById('registerName').value;
-  const email = document.getElementById('registerEmail').value;
+  const name = document.getElementById('registerName').value.trim();
+  const email = document.getElementById('registerEmail').value.trim();
   const password = document.getElementById('registerPassword').value;
-  
-  // Validation
-  if (!name || !email || !password) {
-    alert('Please fill all fields');
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  if (password.length < 8) {
+    alert('Password must contain at least 8 characters.');
     return;
   }
-  
-  if (password.length < 6) {
-    alert('Password must be at least 6 characters');
-    return;
-  }
-  
-  // Get existing users
-  const users = JSON.parse(localStorage.getItem('myntraUsers')) || [];
-  
-  // Check if email already exists
-  if (users.some(u => u.email === email)) {
-    alert('Email already registered. Please login instead.');
-    return;
-  }
-  
-  // Add new user
-  users.push({ name, email, password });
-  localStorage.setItem('myntraUsers', JSON.stringify(users));
-  
-  alert('Registration successful! Please login with your credentials.');
-  window.location.href = 'login.html';
-}
-
-function checkLoginStatus() {
-  const user = localStorage.getItem('myntraCurrentUser');
-  const profileName = document.getElementById('profileName');
-  
-  if (user && profileName) {
-    const userData = JSON.parse(user);
-    profileName.textContent = userData.name.split(' ')[0];
-  }
-}
-
-function logout() {
-  if (confirm('Are you sure you want to logout?')) {
-    localStorage.removeItem('myntraCurrentUser');
-    alert('Logged out successfully!');
+  if (button) button.disabled = true;
+  try {
+    const data = await authRequest('/auth/register', { name, email, password });
+    saveAuthenticatedSession(data);
+    alert('Your account has been created successfully.');
     window.location.href = 'index.html';
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    if (button) button.disabled = false;
   }
 }
 
 function getCurrentUser() {
-  const user = localStorage.getItem('myntraCurrentUser');
-  return user ? JSON.parse(user) : null;
+  const storedUser = sessionStorage.getItem(CURRENT_USER_KEY);
+  if (!storedUser) return null;
+  try {
+    return JSON.parse(storedUser);
+  } catch {
+    sessionStorage.removeItem(CURRENT_USER_KEY);
+    sessionStorage.removeItem(AUTH_TOKEN_KEY);
+    return null;
+  }
 }
 
-// ============================================
+function checkLoginStatus() {
+  const profileName = document.getElementById('profileName');
+  const user = getCurrentUser();
+  if (profileName && user) profileName.textContent = user.name.split(' ')[0];
+}
+
+function logout() {
+  if (!confirm('Are you sure you want to log out?')) return;
+  sessionStorage.removeItem(AUTH_TOKEN_KEY);
+  sessionStorage.removeItem(CURRENT_USER_KEY);
+  window.location.href = 'index.html';
+}
+
+async function authenticatedFetch(endpoint, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  const token = getAccessToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const response = await fetch(`${API_URL}${endpoint}`, { ...options, headers });
+  if (response.status === 401) {
+    sessionStorage.removeItem(AUTH_TOKEN_KEY);
+    sessionStorage.removeItem(CURRENT_USER_KEY);
+  }
+  return response;
+}
+
 // SEARCH FUNCTIONALITY
 // ============================================
 
