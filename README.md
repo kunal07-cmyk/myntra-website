@@ -1,262 +1,131 @@
-# 🛍️ Myntra Website Clone
+# Myntra-Inspired E-Commerce Website
 
-A modern and responsive **Myntra-inspired e-commerce website** built to practice and demonstrate frontend web development skills. The project includes product browsing, categories, search, cart functionality, and a user-friendly shopping interface.
+A responsive fashion e-commerce learning project built with HTML, CSS, JavaScript, Node.js, Express and MongoDB. It includes JWT-based registration and login. This independent educational project is not affiliated with Myntra.
 
-> **Note:** This is a learning/project implementation inspired by Myntra's e-commerce experience. It is not an official Myntra website.
+## Features
+- Responsive storefront and product browsing
+- Product search and category filtering
+- Product detail pages
+- Shopping cart and wishlist interface
+- Backend registration and login APIs
+- Password hashing with bcrypt
+- JWT-protected cart, wishlist and order API routes
+- MongoDB persistence through Mongoose
 
----
+## Technology Stack
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | bcryptjs, jsonwebtoken |
+| Version control | Git, GitHub |
 
-## 📌 Project Overview
-
-This project recreates the core shopping experience of an online fashion store.
-
-Users can:
-
-* Browse fashion products
-* Explore different categories
-* Search for products
-* View product details
-* Add products to the shopping bag
-* Manage items in the cart
-* View product prices and discounts
-* Use a responsive interface on different screen sizes
-
-The main goal of this project is to improve practical skills in **HTML, CSS, JavaScript, responsive design, and e-commerce UI development**.
-
----
-
-## ✨ Features
-
-### 🏠 Home Page
-
-* Modern navigation bar
-* Fashion categories
-* Promotional banners
-* Featured products
-* Responsive layout
-
-### 👕 Product Section
-
-* Product cards
-* Product images
-* Product names
-* Prices
-* Discount information
-* Product categories
-
-### 🔍 Search
-
-* Search products by name
-* Quickly find products from the product collection
-
-### 🛒 Shopping Bag
-
-* Add products to cart
-* Remove products from cart
-* Update product quantity
-* Calculate total price
-
-### 📱 Responsive Design
-
-The website adapts to different screen sizes:
-
-* Desktop
-* Laptop
-* Tablet
-* Mobile
-
-### 🎨 User Interface
-
-* Clean and modern design
-* Fashion-focused layout
-* Interactive buttons
-* Hover effects
-* Responsive navigation
-
----
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose                         |
-| ---------- | ------------------------------- |
-| HTML5      | Website structure               |
-| CSS3       | Styling and responsive design   |
-| JavaScript | Interactivity and functionality |
-| Git        | Version control                 |
-| GitHub     | Code hosting                    |
-
----
-
-## 📂 Project Structure
-
+## Project Structure
 ```text
-Myntra-Website/
-│
-├── index.html
-├── product.html
+myntra-website/
+├── admin.html
+├── app.js
 ├── cart.html
-│
-├── css/
-│   ├── style.css
-│   ├── product.css
-│   └── cart.css
-│
-├── js/
-│   ├── script.js
-│   ├── product.js
-│   └── cart.js
-│
-├── images/
-│   ├── products/
-│   ├── banners/
-│   └── icons/
-│
+├── contact.html
+├── index.html
+├── login.html
+├── product.html
+├── register.html
+├── server.js
+├── seed.js
+├── style.css
+├── wishlist.html
+├── package.json
+├── .env.example
 └── README.md
 ```
 
-> Update the folder and file names above if your actual project structure is different.
+## Requirements
+- Node.js 18+
+- npm
+- MongoDB local instance or MongoDB Atlas database
 
----
+## Setup
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/kunal07-cmyk/myntra-website.git
+   cd myntra-website
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Copy `.env.example` to `.env` and set your own MongoDB URI and a random JWT secret of at least 32 characters.
+4. Start the app:
+   ```bash
+   npm start
+   ```
+5. Open http://localhost:1110.
 
-## 🚀 How to Run the Project
+The Express server serves the website and API from the same origin. Do not open the HTML files directly with `file://`.
 
-### 1. Clone the Repository
+## Authentication
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+### Register
+`POST /api/auth/register`
+
+JSON body:
+```json
+{ "name": "Example User", "email": "user@example.com", "password": "a-strong-password" }
 ```
 
-### 2. Open the Project
+The server validates the fields, normalizes email addresses, hashes passwords with bcrypt (12 salt rounds), stores the user in MongoDB and returns a signed access token plus a public user profile. Duplicate email addresses return HTTP 409.
 
-```bash
-cd Myntra-Website
+### Login
+`POST /api/auth/login`
+
+JSON body:
+```json
+{ "email": "user@example.com", "password": "a-strong-password" }
 ```
 
-### 3. Run the Website
+The server retrieves the password hash and verifies it with `bcrypt.compare()`. Invalid credentials return a generic error response.
 
-Open `index.html` in your browser.
-
-You can also use **VS Code Live Server**:
-
-1. Open the project in VS Code.
-2. Install the **Live Server** extension.
-3. Right-click `index.html`.
-4. Select **Open with Live Server**.
-
----
-
-## 🛒 Website Flow
-
-```text
-Home Page
-    ↓
-Browse Categories
-    ↓
-View Products
-    ↓
-Search / Filter Products
-    ↓
-Product Details
-    ↓
-Add to Bag
-    ↓
-Shopping Bag
-    ↓
-Order Summary
+### Protected requests
+Include the token in the request header:
+```http
+Authorization: Bearer <access-token>
 ```
 
----
+The `authenticateToken` middleware checks the signature, issuer, audience and expiry before allowing access to protected cart, wishlist and order routes. Access tokens expire after one hour. The browser client stores the token in `sessionStorage` and clears it on logout or when the browser session ends.
 
-## 📸 Screenshots
+For production systems with sensitive accounts, prefer secure HttpOnly, SameSite cookies with CSRF protection rather than browser-readable token storage. Always use HTTPS.
 
-Add your project screenshots here.
+## API Overview
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/auth/register` | Public |
+| POST | `/api/auth/login` | Public |
+| GET | `/api/products` | Public |
+| GET | `/api/products/:id` | Public |
+| GET / POST / DELETE | `/api/cart` | JWT required |
+| GET / POST / DELETE | `/api/wishlist` | JWT required |
+| GET / POST | `/api/orders` | JWT required |
+| POST | `/api/contact` | Public |
 
-### Home Page
+## Seed Sample Products
+Run `npm run seed` after configuring the environment. **Warning:** the seed script clears the products collection before inserting its sample catalogue. Do not run it against a database containing products you need to retain.
 
-```text
-![Home Page](screenshots/home.png)
-```
+## Deployment
+Deploy the Node.js application to a host that supports persistent server processes. Configure `MONGODB_URI`, `JWT_SECRET`, `PORT` and `CLIENT_ORIGIN` as environment variables in the hosting dashboard. Use HTTPS and a database user with least-privilege permissions. GitHub Pages cannot host this Express API.
 
-### Product Page
+## Security Notes
+- Passwords are hashed and password hashes are excluded from normal user queries.
+- Database credentials and JWT secrets are read from environment variables, not source code.
+- Login attempts are throttled in-process; use a shared rate-limit store for multiple server instances.
+- Rotate any credentials that were previously committed. Removing them from the latest source does not remove them from Git history.
 
-```text
-![Product Page](screenshots/products.png)
-```
+## Current Limitations
+This is a portfolio/learning project, not a production commerce platform. Payment processing, email verification, password reset, refresh-token rotation, full admin authorization, complete frontend-to-API cart/wishlist integration and automated test coverage are not implemented.
 
-### Shopping Bag
-
-```text
-![Shopping Bag](screenshots/cart.png)
-```
-
----
-
-## 🎯 Learning Objectives
-
-Through this project, I learned and practiced:
-
-* Creating responsive web pages
-* Designing e-commerce interfaces
-* HTML semantic structure
-* CSS Flexbox and Grid
-* Responsive media queries
-* JavaScript DOM manipulation
-* Product rendering
-* Shopping cart logic
-* Search functionality
-* Git and GitHub
-* Project folder organization
-
----
-
-## 🔮 Future Improvements
-
-The project can be extended with:
-
-* User registration and login
-* Backend API
-* Database integration
-* Real payment gateway
-* Wishlist functionality
-* Product filtering and sorting
-* Product reviews and ratings
-* Order history
-* Admin dashboard
-* User profile
-* Backend authentication
-* Deployment to a cloud platform
-
----
-
-## 👨‍💻 Developer
-
+## Author
 **Kunal Mahajan**
 
-Aspiring Web Developer interested in building modern and practical web applications.
-
-### Skills
-
-* HTML
-* CSS
-* JavaScript
-* React.js
-* Node.js
-* Express.js
-* MySQL
-* Git & GitHub
-
----
-
-## 📄 Disclaimer
-
-This project is created for **educational and portfolio purposes only**. It is inspired by the design and functionality of the Myntra e-commerce platform and is not affiliated with, sponsored by, or officially connected to Myntra.
-
----
-
-## ⭐ Support
-
-If you find this project useful for learning, consider giving the repository a ⭐ on GitHub.
-
----
-
-
+## Disclaimer
+This project is independently developed for educational and portfolio purposes. Myntra is a trademark of its respective owner. This project is not affiliated with or endorsed by Myntra.
