@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Products | Myntra</title><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+<style>
+.pageWrap{max-width:1400px;margin:110px auto 50px;padding:24px}
+#productsContainer{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+.productCard{background:#fff;border:1px solid #eee;border-radius:8px;overflow:hidden;cursor:pointer;transition:.2s}
+.productCard:hover{transform:translateY(-4px);box-shadow:0 8px 24px #00000012}
+.productCard img{width:100%;height:290px;object-fit:cover;display:block}
+.productInfo{padding:14px}.productInfo h3{font-size:14px;color:#282c3f;margin:0 0 6px}
+.productName{font-size:14px;color:#535766;margin:0 0 10px}
+.priceSection{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.price{font-weight:700;color:#282c3f}
+.originalPrice{text-decoration:line-through;color:#94969f}.discount{color:#ff905a;font-size:12px}
+.rating{font-size:12px;color:#535766;margin-top:8px}
+@media(max-width:600px){.pageWrap{padding:12px}#productsContainer{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.productCard img{height:220px}}
+</style></head>
+<body>
+<header>
+<div class="menuLogoContainer"><span class="material-symbols-outlined menuIcon">menu</span><div class="logoContainer"><a href="index.html"><img src="https://github.com/Tejas-Khurd-dev/web-development-projects/blob/main/beginner-projects/myntra_clone_static_page/assets/images/myntra_logo.webp?raw=true" alt="Myntra" class="myntraLogo"></a></div></div>
+<nav class="navBar"><a href="products.html?category=Men">MEN</a><a href="products.html?category=Women">WOMEN</a><a href="products.html?category=Kids">KIDS</a><a href="index.html">HOME</a><a href="products.html?category=Beauty">BEAUTY</a></nav>
+<div class="searchBar"><div class="searchBox"><span class="material-symbols-outlined searchIcon">search</span><input id="searchInput" class="inputSearchBar" placeholder="Search products"></div></div>
+<div class="actionBar"><a href="login.html" class="actionContainer" id="profileAction"><span class="material-symbols-outlined actionIcon">person</span><span class="actionName" id="profileName">Profile</span></a><a href="wishlist.html" class="actionContainer"><span class="material-symbols-outlined actionIcon">favorite</span><span class="actionName">Wishlist</span></a><a href="cart.html" class="actionContainer"><span class="material-symbols-outlined actionIcon">shopping_bag</span><span class="actionName">Bag</span></a></div>
+</header>
+<main class="pageWrap"><h1 id="categoryTitle">All Products</h1><div id="productsContainer"><p>Loading products…</p></div></main>
+<script src="app.js"></script></body></html>
