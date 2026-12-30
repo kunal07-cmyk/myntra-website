@@ -299,6 +299,24 @@ app.post('/api/cart', authenticateToken, async (req, res) => {
   }
 });
 
+app.patch('/api/cart/:itemId', authenticateToken, async (req, res) => {
+  try {
+    const quantity = Number(req.body.quantity);
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+      return res.status(400).json({ message: 'Quantity must be between 1 and 20.' });
+    }
+    const cart = await Cart.findOne({ userId: req.user.id });
+    if (!cart) return res.status(404).json({ message: 'Cart not found.' });
+    const item = cart.items.id(req.params.itemId);
+    if (!item) return res.status(404).json({ message: 'Cart item not found.' });
+    item.quantity = quantity;
+    await cart.save();
+    return res.json({ message: 'Cart quantity updated.', cart });
+  } catch (err) {
+    return res.status(400).json({ message: 'Unable to update cart item.' });
+  }
+});
+
 app.delete('/api/cart/:itemId', authenticateToken, async (req, res) => {
   try {
     const cart = await Cart.findOne({ userId: req.user.id });
@@ -361,21 +379,27 @@ app.delete('/api/wishlist/:productId', authenticateToken, async (req, res) => {
 // ===== ORDER ROUTES =====
 app.post('/api/orders', authenticateToken, async (req, res) => {
   try {
-    const { items, totalAmount, shippingAddress } = req.body;
-    const order = new Order({
-      userId: req.user.id,
-      items,
-      totalAmount,
-      shippingAddress
+    const { shippingAddress } = req.body;
+    const required = ['name', 'phone', 'address', 'city', 'state', 'pincode'];
+    if (!shippingAddress || required.some(key => !String(shippingAddress[key] || '').trim())) {
+      return res.status(400).json({ message: 'Complete delivery address details are required.' });
+    }
+    if (!/^\\d{10}$/.test(String(shippingAddress.phone)) || !/^\\d{6}$/.test(String(shippingAddress.pincode))) {
+      return res.status(400).json({ message: 'Enter a valid 10-digit phone number and 6-digit PIN code.' });
+    }
+    const cart = await Cart.findOne({ userId: req.user.id }).populate('items.productId');
+    if (!cart || !cart.items.length) return res.status(400).json({ message: 'Your cart is empty.' });
+    const items = cart.items.map(item => {
+      if (!item.productId || !item.productId.inStock) throw new Error('A product in your cart is unavailable.');
+      return { productId: item.productId._id, quantity: item.quantity, price: item.productId.price, size: item.size, color: item.color };
     });
-    await order.save();
-
-    // Clear cart after order
-    await Cart.findOneAndUpdate({ userId: req.user.id }, { items: [] });
-
-    res.status(201).json({ message: 'Order placed successfully', order });
+    const totalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0) + 99;
+    const order = await Order.create({ userId: req.user.id, items, totalAmount, shippingAddress });
+    cart.items = [];
+    await cart.save();
+    return res.status(201).json({ message: 'Order placed successfully.', order });
   } catch (err) {
-    res.status(500).json({ message: 'Error placing order', error: err.message });
+    return res.status(400).json({ message: err.message || 'Unable to place order.' });
   }
 });
 
