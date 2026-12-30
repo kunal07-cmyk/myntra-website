@@ -129,3 +129,14 @@ This is a portfolio/learning project, not a production commerce platform. Paymen
 
 ## Disclaimer
 This project is independently developed for educational and portfolio purposes. Myntra is a trademark of its respective owner. This project is not affiliated with or endorsed by Myntra.
+
+
+## Admin product management
+
+The admin page is available at `/admin.html`. Configure a private `ADMIN_API_KEY` environment variable on the server before using it. Enter that key in the admin page to create or delete products. Do not commit the real key to GitHub or share it in chat.
+
+Products are stored in MongoDB and can be viewed through `/products.html`. Product details are served from `/p.html?id=<product-id>`. Cart, wishlist, checkout, and contact submissions use the Express API.
+
+## Deployment environment variables
+
+Set `MONGODB_URI`, `JWT_SECRET`, and `ADMIN_API_KEY` in your hosting provider's environment settings. Set `CLIENT_ORIGIN` only when the frontend is hosted on a separate origin. The host supplies `PORT` automatically.
