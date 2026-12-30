@@ -25,6 +25,7 @@ const PORT = Number(process.env.PORT) || 1110;
 const JWT_SECRET = process.env.JWT_SECRET;
 const MONGODB_URI = process.env.MONGODB_URI;
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN;
+const ADMIN_API_KEY = process.env.ADMIN_API_KEY;
 
 if (!JWT_SECRET || JWT_SECRET.length < 32) {
   throw new Error('JWT_SECRET must be configured with at least 32 characters.');
@@ -238,6 +239,16 @@ app.get('/api/products', async (req, res) => {
   }
 });
 
+app.delete('/api/products/:id', requireAdmin, async (req, res) => {
+  try {
+    const product = await Product.findByIdAndDelete(req.params.id);
+    if (!product) return res.status(404).json({ message: 'Product not found.' });
+    return res.json({ message: 'Product deleted successfully.' });
+  } catch {
+    return res.status(400).json({ message: 'Invalid product ID.' });
+  }
+});
+
 app.get('/api/products/:id', async (req, res) => {
   try {
     const product = await Product.findById(req.params.id);
@@ -248,7 +259,13 @@ app.get('/api/products/:id', async (req, res) => {
   }
 });
 
-app.post('/api/products', async (req, res) => {
+function requireAdmin(req, res, next) {
+  if (!ADMIN_API_KEY) return res.status(503).json({ message: 'Admin access is not configured on the server.' });
+  if (req.get('x-admin-key') !== ADMIN_API_KEY) return res.status(403).json({ message: 'Admin authorization required.' });
+  return next();
+}
+
+app.post('/api/products', requireAdmin, async (req, res) => {
   try {
     const product = new Product(req.body);
     await product.save();
