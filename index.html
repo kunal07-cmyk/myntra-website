@@ -405,7 +405,7 @@
         container.innerHTML = products.map(product => {
           const productId = isFromAPI ? product._id : product.id;
           return `
-            <div class="productCard" onclick="window.location.href='product.html?id=${productId}'" style="cursor:pointer;">
+            <div class="productCard" onclick="window.location.href='p.html?id=${productId}'" style="cursor:pointer;">
               <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x400/f0f0f0/666666?text=No+Image'">
               <div class="productInfo">
                 <h3>${product.brand || 'Brand'}</h3>
